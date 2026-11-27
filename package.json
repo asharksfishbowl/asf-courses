@@ -1,0 +1,22 @@
+{
+  "name": "asf-courses",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ASF Courses — Ship skills, not slides. A starter LMS monorepo.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "cd apps/api && cargo run",
+    "dev:content": "cd apps/content && uvicorn app.main:app --reload --port 3868",
+    "build": "npm run build --workspace=apps/web",
+    "build:api": "cd apps/api && cargo build --release",
+    "lint": "npm run lint --workspace=apps/web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
